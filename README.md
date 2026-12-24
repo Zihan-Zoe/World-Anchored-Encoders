@@ -3,9 +3,9 @@
 ### *World-Anchored Encoders for Unified Physical World Modeling*
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-Live-0F766E?style=for-the-badge)](https://zihan-zoe.github.io/World-Anchored-Encoders/)
-[![Paper](https://img.shields.io/badge/Paper-alphaXiv-6747D8?style=for-the-badge)](https://www.alphaxiv.org/abs/2612.world-anchored-physical-representation-learning)
 [![Code](https://img.shields.io/badge/Code%20%26%20Checkpoints-Coming%20Soon-D97706?style=for-the-badge)](#status)
 
+**[Zihan Jin](https://zihan-zoe.github.io/)** · [GitHub (@Zihan-Zoe)](https://github.com/Zihan-Zoe)  
 *University of Southern California*
 
 ---
@@ -33,8 +33,7 @@
 ## Status
 
 - [x] Project Page: **[https://zihan-zoe.github.io/World-Anchored-Encoders/](https://zihan-zoe.github.io/World-Anchored-Encoders/)**
-- [x] Preliminary Preprint: **[alphaXiv](https://www.alphaxiv.org/abs/2612.world-anchored-physical-representation-learning)**
-- [ ] Training / evaluation code & pretrained checkpoints *(releasing alongside final camera-ready)*
+- [ ] Training / evaluation code & pretrained checkpoints *(coming soon)*
 
 ## Citation
 
