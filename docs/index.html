@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World-Anchored Encoders (WAE) · Unified Physical World Modeling</title>
+<meta name="description" content="World-Anchored Encoders (WAE): By anchoring directly to real-world ground truth, JEPA models no longer collapse — transferring across Mechanics, Virtual Cells, Neuroscience, Global Weather, and Turbulent Fluids with zero SIGReg and zero pixel decoder.">
+<meta property="og:title" content="World-Anchored Encoders (WAE) · Unified Physical World Modeling">
+<meta property="og:description" content="By anchoring directly to real-world ground truth, JEPA models no longer collapse — extending far beyond embodied AI to Virtual Cells, Neuroscience, Climate, and Fluids.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zihan-zoe.github.io/World-Anchored-Encoders/">
+<meta property="og:image" content="https://zihan-zoe.github.io/World-Anchored-Encoders/assets/og_card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="World-Anchored Encoders (WAE) · Unified Physical World Modeling">
+<meta name="twitter:description" content="By anchoring directly to real-world ground truth, JEPA models no longer collapse — transferring across Mechanics, Virtual Cells, Neuroscience, Global Weather, and Fluids.">
+<meta name="twitter:image" content="https://zihan-zoe.github.io/World-Anchored-Encoders/assets/og_card.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Poppins:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script>
+  (function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('lang');
+      var saved = localStorage.getItem('wae-site-lang');
+      var lang = (q === 'zh' || q === 'en') ? q : ((saved === 'zh' || saved === 'en') ? saved : 'en');
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+  :root {
+    --ink: #171532;
+    --ink-soft: #2D2A4A;
+    --muted: #5B5778;
+    --teal: #0F766E;
+    --teal-soft: #CCFBF1;
+    --teal-bg: #F0FDFA;
+    --violet: #6747D8;
+    --violet-bg: #F5F2FF;
+    --orange: #D97706;
+    --orange-bg: #FFFBEB;
+    --border: #E5E7F0;
+    --border-strong: #CBD5E1;
+    --surface: #F8FAFC;
+    --white: #FFFFFF;
+    --shadow-sm: 0 2px 10px rgba(23, 21, 50, 0.045);
+    --shadow-md: 0 14px 36px rgba(23, 21, 50, 0.085);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+  }
+
+  html[data-lang="en"] .lang-zh { display: none !important; }
+  html[data-lang="zh"] .lang-en { display: none !important; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[data-lang="zh"] body { line-height: 1.82; }
+
+  a {
+    color: var(--teal);
+    text-decoration: none;
+    transition: all 0.16s ease;
+  }
+  a:hover { color: var(--violet); }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Sticky Navbar ---------- */
+  header.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--violet));
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--ink); }
+
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .lang-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: var(--teal-bg);
+  }
+
+  /* ---------- Hero ---------- */
+  section.hero {
+    padding: 58px 0 42px;
+    background: radial-gradient(900px 420px at 50% -80px, rgba(103, 71, 216, 0.085), transparent 72%),
+                radial-gradient(700px 360px at 18% 0%, rgba(15, 118, 110, 0.075), transparent 70%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-inner { text-align: center; max-width: 900px; margin: 0 auto; }
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--teal-bg);
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    color: var(--teal);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin-bottom: 18px;
+  }
+  h1.hero-title {
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-size: clamp(28px, 4.3vw, 44px);
+    line-height: 1.18;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .hero-lead {
+    font-size: clamp(16px, 2vw, 18.5px);
+    color: var(--ink-soft);
+    max-width: 780px;
+    margin: 0 auto 22px;
+    line-height: 1.65;
+  }
+  .authors {
+    font-size: 15.5px;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .authors a { color: var(--ink); border-bottom: 1px dashed rgba(15, 118, 110, 0.45); }
+  .authors a:hover { color: var(--teal); }
+  .affiliation {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 11px;
+    margin-bottom: 34px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--border-strong);
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--teal), #0D5E58);
+    border-color: transparent;
+    color: var(--white);
+  }
+  .btn-primary:hover {
+    color: var(--white);
+    background: linear-gradient(135deg, #118A80, var(--teal));
+  }
+  .btn-muted {
+    background: var(--surface);
+    color: var(--muted);
+  }
+
+  /* ---------- KPI Strip ---------- */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 8px;
+    text-align: left;
+  }
+  .kpi-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .kpi-val {
+    font-family: 'Poppins', 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 3px;
+  }
+  .kpi-lbl {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* ---------- Sections ---------- */
+  section.content-sec {
+    padding: 54px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section.content-sec.alt { background: var(--surface); }
+
+  .sec-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--teal);
+    background: var(--teal-bg);
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  h2.sec-title {
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-size: clamp(22px, 2.8vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .sec-desc {
+    color: var(--muted);
+    max-width: 860px;
+    margin-bottom: 24px;
+    font-size: 15.5px;
+  }
+
+  /* ---------- Thesis Callout ---------- */
+  .thesis-box {
+    background: linear-gradient(135deg, rgba(15, 118, 110, 0.06), rgba(103, 71, 216, 0.06));
+    border: 1px solid rgba(15, 118, 110, 0.22);
+    border-left: 4px solid var(--teal);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    font-size: 15.5px;
+    color: var(--ink-soft);
+  }
+  .thesis-box strong { color: var(--ink); }
+
+  /* ---------- SVG Method Card ---------- */
+  .diagram-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px 24px 24px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+  .mask-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .mask-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mask-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .mask-seq {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.5;
+    word-break: break-word;
+  }
+  .tok-m {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: #FEE2E2;
+    color: #B91C1C;
+    font-weight: 700;
+  }
+
+  /* ---------- Domain Quick-Jump Pills ---------- */
+  .track-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 28px;
+  }
+  .track-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .track-pill:hover {
+    border-color: var(--teal);
+    background: var(--teal-bg);
+    color: var(--teal);
+  }
+
+  /* ---------- Track Cards & Figures ---------- */
+  .track-block {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 28px;
+  }
+  .track-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .track-title {
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .track-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--violet);
+    background: var(--violet-bg);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .track-summary {
+    color: var(--muted);
+    margin-bottom: 18px;
+    font-size: 15px;
+  }
+  .track-summary strong { color: var(--ink); }
+
+  figure.fig-frame {
+    margin: 18px 0 8px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    transition: box-shadow 0.2s ease;
+  }
+  figure.fig-frame:hover { box-shadow: var(--shadow-md); }
+  figure.fig-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    cursor: zoom-in;
+  }
+  figure.fig-frame figcaption {
+    margin-top: 10px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.58;
+  }
+  figure.fig-frame figcaption strong { color: var(--ink); }
+
+  .fig-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ---------- Summary Table ---------- */
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  table.bench {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.8px;
+    min-width: 760px;
+  }
+  table.bench th {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    text-align: left;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  table.bench td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--ink-soft);
+  }
+  table.bench tr:last-child td { border-bottom: none; }
+  table.bench tr:hover td { background: rgba(15, 118, 110, 0.03); }
+  .hl-teal { color: var(--teal); font-weight: 700; }
+
+  /* ---------- BibTeX ---------- */
+  .bib-wrap {
+    position: relative;
+    background: #141328;
+    color: #E2E8F0;
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    overflow-x: auto;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    color: #F8FAFC;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--teal); border-color: var(--teal); }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 92vh;
+    border-radius: 10px;
+    background: #FFFFFF;
+    padding: 8px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+
+  /* ---------- Footer ---------- */
+  footer.site-footer {
+    padding: 36px 0 48px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  @media (max-width: 860px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .fig-grid-2 { grid-template-columns: 1fr; }
+    .mask-grid { grid-template-columns: 1fr; }
+    .nav-links a.hide-sm { display: none; }
+    .track-block { padding: 20px; }
+  }
+  @media (max-width: 520px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<header class="site-nav">
+  <div class="container nav-inner">
+    <a href="#" class="brand">
+      <span class="brand-dot"></span>
+      <span>World-Anchored Encoders</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#principle" class="hide-sm"><span class="lang-en">Principle</span><span class="lang-zh">核心原理</span></a>
+      <a href="#tracks"><span class="lang-en">5 Domains</span><span class="lang-zh">五大科学领域</span></a>
+      <a href="#omni" class="hide-sm"><span class="lang-en">Omni-WAE</span><span class="lang-zh">5合1大模型</span></a>
+      <a href="#summary" class="hide-sm"><span class="lang-en">Benchmark</span><span class="lang-zh">结果总表</span></a>
+      <a href="#citation"><span class="lang-en">Cite</span><span class="lang-zh">引用</span></a>
+      <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">
+        <span class="lang-en">中文</span>
+        <span class="lang-zh">EN</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="pill-badge">
+      <span class="lang-en">Preliminary Version · Work in Progress · Code Release Coming Soon</span>
+      <span class="lang-zh">预印本预览 · 持续完善中 · 代码与权重即将开源</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="lang-en">World-Anchored Encoders for Unified Physical World Modeling</span>
+      <span class="lang-zh">World-Anchored Encoders：统一的物理世界建模框架</span>
+    </h1>
+
+    <p class="hero-lead">
+      <span class="lang-en">
+        By anchoring directly to immutable real-world ground truth, JEPA models no longer collapse—requiring <strong>zero SIGReg</strong> and <strong>zero pixel decoder</strong>. We show this single principle reaches far beyond embodied AI, transferring directly across <strong>Classical Mechanics, Virtual Cells, Neuroscience, Global Weather, and Turbulent Fluids</strong>.
+      </span>
+      <span class="lang-zh">
+        通过直接锚定真实世界中不可变的外部真值（Ground Truth），JEPA 模型不再坍缩——实现<strong>零 SIGReg 正则</strong>与<strong>零像素解码器</strong>。我们证明这一统一方法远超具身智能，可直接迁移至<strong>经典力学、虚拟细胞、系统神经科学、全球气象与二维湍流</strong>五大科学领域。
+      </span>
+    </p>
+
+    <div class="affiliation">University of Southern California</div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://www.alphaxiv.org/abs/2612.world-anchored-physical-representation-learning" target="_blank" rel="noopener">
+        <span>📄</span>
+        <span class="lang-en">Paper (alphaXiv)</span>
+        <span class="lang-zh">论文预印本 (alphaXiv)</span>
+      </a>
+      <a class="btn" href="https://github.com/Zihan-Zoe/World-Anchored-Encoders" target="_blank" rel="noopener">
+        <span>💻</span>
+        <span class="lang-en">GitHub (Code Coming Soon)</span>
+        <span class="lang-zh">GitHub 仓库（代码即将发布）</span>
+      </a>
+      <a class="btn btn-muted" href="#citation">
+        <span>📋</span>
+        <span>BibTeX</span>
+      </a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">&lambda;<sub>reg</sub> &equiv; 0</div>
+        <div class="kpi-lbl">
+          <span class="lang-en">Zero SIGReg, zero EMA teacher, zero observation decoder</span>
+          <span class="lang-zh">零 SIGReg、零 EMA 教师、零像素/观测重构解码器</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">5 Domains</div>
+        <div class="kpi-lbl">
+          <span class="lang-en">Mechanics, Perturb-seq Cells, Brain Ephys/2P, ERA5 Weather, 2D NS</span>
+          <span class="lang-zh">经典力学、虚拟细胞、大脑电生理/双光子、ERA5 气象、2D 湍流</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">15s – 4.5m</div>
+        <div class="kpi-lbl">
+          <span class="lang-en">Single-GPU scratch training (up to 37&times; faster than GEARS)</span>
+          <span class="lang-zh">单卡从零分钟级训练（比官方 GEARS 快 37 倍）</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">5-in-1 Core</div>
+        <div class="kpi-lbl">
+          <span class="lang-en">One 15.8M domain-agnostic Omni-WAE (3.7&times; smaller, up to 9.6&times; LODO)</span>
+          <span class="lang-zh">单个 15.8M 通用主干吸收 5 领域（参数压缩 3.7 倍，跨学科迁移 9.6 倍）</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CORE PRINCIPLE ==================== -->
+<section class="content-sec" id="principle">
+  <div class="container">
+    <span class="sec-tag">Core Principle</span>
+    <h2 class="sec-title">
+      <span class="lang-en">Why Anchoring to Real-World Ground Truth Eliminates Collapse</span>
+      <span class="lang-zh">为什么锚定真实世界外部真值就能彻底消除坍缩？</span>
+    </h2>
+
+    <div class="thesis-box">
+      <span class="lang-en">
+        Every experimental physical system obeys <strong>x<sub>t+1</sub> = F(x<sub>t</sub>, a<sub>t</sub>; &phi;)</strong>, observed through noisy measurements <strong>u<sub>t</sub> = g(x<sub>t</sub>, &epsilon;<sub>t</sub>)</strong> under an immutable external intervention <strong>a<sub>t</sub></strong> (applied forces, CRISPR gene embeddings, behavioral stimuli, orbital solar insolation, or fluid body forcing). Rather than distorting non-convex physical manifolds into isotropic Gaussians (SIGReg), <strong>WAE</strong> anchors latent states directly to <strong>a<sub>t</sub></strong> via <em>Partial Intervention-First</em> warm start (resolving hidden parameters &phi; online) followed by <em>Joint Bidirectional Masking</em>—unifying forward counterfactuals, backward hindcasting, infilling, and one-pass inverse discovery in one model.
+      </span>
+      <span class="lang-zh">
+        不同学科的科学实验系统均遵循同一因果结构：隐藏物理状态在不可变外部干预 <strong>a<sub>t</sub></strong>（施加外力、CRISPR 基因蛋白嵌入、行为/视觉刺激、天文太阳辐射、流体体积外力）驱动下演化，并通过含噪观测 <strong>u<sub>t</sub></strong> 被测量。与其用 SIGReg 把非凸物理流形强行撑成各向同性高斯球，<strong>WAE</strong> 直接以不可变的外部真值 <strong>a<sub>t</sub></strong> 锚定编码器，结合<em>部分干预优先热启动（Partial Intervention-First）</em>在线辨识隐藏参数 &phi;，再解锁<em>双向联合掩码（Joint Bidirectional Masking）</em>——用单个模型统一前向反事实、反向回溯、时空填补与单次逆向因果发现。
+      </span>
+    </div>
+
+    <!-- Clean Inline SVG Architecture Schematic (Large, High-Legibility) -->
+    <div class="diagram-card">
+      <svg viewBox="0 0 980 232" width="100%" role="img" aria-label="WAE Architecture Diagram">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          </marker>
+          <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+          </marker>
+        </defs>
+        <!-- Top Row: 5 Crisp Large-Font Boxes -->
+        <rect x="12" y="16" width="154" height="78" rx="11" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>
+        <text x="89" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="16.5" font-weight="700" fill="#171532">Observations</text>
+        <text x="89" y="73" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#475569">u&#8320; &hellip; u&#8348; (Data)</text>
+
+        <rect x="192" y="16" width="164" height="78" rx="11" fill="#F5F2FF" stroke="#6747D8" stroke-width="2.0"/>
+        <text x="274" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="16.5" font-weight="700" fill="#171532">Encoder E<tspan dy="3" font-size="12.5">&theta;</tspan></text>
+        <text x="274" y="73" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#4C1D95">Zero SIGReg (&lambda;&equiv;0)</text>
+
+        <rect x="382" y="16" width="146" height="78" rx="11" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>
+        <text x="455" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="16.5" font-weight="700" fill="#171532">State Latents</text>
+        <text x="455" y="73" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#475569">z&#8320; &hellip; z&#8348;</text>
+
+        <rect x="554" y="12" width="216" height="86" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.4"/>
+        <text x="662" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-size="16.5" font-weight="700" fill="#0F766E">Masked Bidirectional</text>
+        <text x="662" y="73" text-anchor="middle" font-family="Inter,sans-serif" font-size="16.5" font-weight="700" fill="#0F766E">Joint Predictor P<tspan dy="3" font-size="12.5">&psi;</tspan></text>
+
+        <rect x="796" y="16" width="172" height="78" rx="11" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>
+        <text x="882" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="16.5" font-weight="700" fill="#171532">Predicted Tokens</text>
+        <text x="882" y="73" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#475569">Latents &#7825;&#8348; + &acirc;&#8348;</text>
+
+        <!-- Pipeline Arrows -->
+        <line x1="166" y1="55" x2="188" y2="55" stroke="#334155" stroke-width="2.0" marker-end="url(#arr)"/>
+        <line x1="356" y1="55" x2="378" y2="55" stroke="#334155" stroke-width="2.0" marker-end="url(#arr)"/>
+        <line x1="528" y1="55" x2="550" y2="55" stroke="#334155" stroke-width="2.0" marker-end="url(#arr)"/>
+        <line x1="770" y1="55" x2="792" y2="55" stroke="#334155" stroke-width="2.0" marker-end="url(#arr)"/>
+
+        <!-- Bottom Left: Two-Phase Training Note under Encoder -->
+        <line x1="274" y1="94" x2="274" y2="140" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <rect x="24" y="142" width="440" height="76" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+        <text x="244" y="172" text-anchor="middle" font-family="Inter,sans-serif" font-size="14.5" font-weight="700" fill="#171532">Phase 1: Partial Intervention-First (ID hidden &phi;)</text>
+        <text x="244" y="199" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#475569">Phase 2: Bidirectional Joint Masking (4 Queries)</text>
+
+        <!-- Bottom Right: External Anchor Box under Predictor -->
+        <line x1="662" y1="142" x2="662" y2="103" stroke="#D97706" stroke-width="2.4" marker-end="url(#arrO)"/>
+        <rect x="492" y="142" width="340" height="76" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2.0"/>
+        <text x="662" y="172" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="700" fill="#92400E">Immutable External Anchor a&#8348;</text>
+        <text x="662" y="199" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#78350F">Force &middot; ESM2 &middot; Stimuli &middot; Solar &middot; Forcing</text>
+      </svg>
+
+      <!-- Large, Crisp 2x2 Grid for the 4 Interleaved Masking Modes -->
+      <div class="mask-grid">
+        <div class="mask-item">
+          <div class="mask-title" style="color: var(--teal);">
+            <span class="lang-en">1. Forward / Counterfactual Rollout</span>
+            <span class="lang-zh">1. 前向推演 / 反事实预测</span>
+          </div>
+          <div class="mask-seq">[z<sub>0</sub>, a<sub>0</sub>, z<sub>1</sub>, a<sub>1</sub>, <span class="tok-m">M<sub>z</sub></span>, a<sub>2</sub>, <span class="tok-m">M<sub>z</sub></span>] &rarr; &#7825;<sub>2</sub>, &#7825;<sub>3</sub></div>
+        </div>
+        <div class="mask-item">
+          <div class="mask-title" style="color: var(--violet);">
+            <span class="lang-en">2. Past Hindcast / Retrodiction</span>
+            <span class="lang-zh">2. 过去状态反向回溯</span>
+          </div>
+          <div class="mask-seq">[<span class="tok-m">M<sub>z</sub></span>, a<sub>0</sub>, <span class="tok-m">M<sub>z</sub></span>, a<sub>1</sub>, z<sub>2</sub>, a<sub>2</sub>, z<sub>3</sub>] &rarr; &#7825;<sub>0</sub>, &#7825;<sub>1</sub></div>
+        </div>
+        <div class="mask-item">
+          <div class="mask-title" style="color: var(--orange);">
+            <span class="lang-en">3. Spatiotemporal Infilling / 1-Shot Plan</span>
+            <span class="lang-zh">3. 时空填补 / 一步规划</span>
+          </div>
+          <div class="mask-seq">[z<sub>0</sub>, a<sub>0</sub>, <span class="tok-m">M<sub>z</sub></span>, <span class="tok-m">M<sub>a</sub></span>, z<sub>2</sub>, a<sub>2</sub>, z<sub>3</sub>] &rarr; &#7825;<sub>1</sub>, &acirc;<sub>1</sub></div>
+        </div>
+        <div class="mask-item">
+          <div class="mask-title" style="color: var(--teal);">
+            <span class="lang-en">4. One-Pass Inverse Discovery</span>
+            <span class="lang-zh">4. 单次前向逆向因果发现</span>
+          </div>
+          <div class="mask-seq">[z<sub>0</sub>, <span class="tok-m">M<sub>a</sub></span>, z<sub>1</sub>, <span class="tok-m">M<sub>a</sub></span>, z<sub>2</sub>, <span class="tok-m">M<sub>a</sub></span>, z<sub>3</sub>] &rarr; &acirc;<sub>0</sub> &hellip; &acirc;<sub>2</sub></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 5 SCIENTIFIC DOMAINS ==================== -->
+<section class="content-sec alt" id="tracks">
+  <div class="container">
+    <span class="sec-tag">Five Scientific Domains</span>
+    <h2 class="sec-title">
+      <span class="lang-en">One Principle Across Five Scientific Disciplines</span>
+      <span class="lang-zh">同一套零正则原理横跨五大科学领域（点击图片可放大）</span>
+    </h2>
+    <p class="sec-desc">
+      <span class="lang-en">Every non-physics domain uses real public scientific datasets and unmodified official baseline repositories (GEARS, Arc STATE, CPA, CEBRA, ClimaX, ClimODE, FNO). Click any figure to inspect in full resolution.</span>
+      <span class="lang-zh">全部非物理领域均采用真实公开科学数据集，并与未修改的官方基线代码库正面对比（GEARS、Arc STATE、CPA、CEBRA、ClimaX、ClimODE、FNO）。点击任意图片可全屏高清放大查看。</span>
+    </p>
+
+    <div class="track-nav">
+      <a class="track-pill" href="#track1">1. <span class="lang-en">Mechanics &amp; Phase Space</span><span class="lang-zh">经典力学与相空间</span></a>
+      <a class="track-pill" href="#track2">2. <span class="lang-en">Virtual Cell</span><span class="lang-zh">虚拟细胞</span></a>
+      <a class="track-pill" href="#track3">3. <span class="lang-en">Neuroscience</span><span class="lang-zh">系统神经科学</span></a>
+      <a class="track-pill" href="#track4">4. <span class="lang-en">Global Weather</span><span class="lang-zh">全球气象</span></a>
+      <a class="track-pill" href="#track5">5. <span class="lang-en">Turbulent Fluids</span><span class="lang-zh">二维湍流</span></a>
+    </div>
+
+    <!-- TRACK 1 -->
+    <div class="track-block" id="track1">
+      <div class="track-header">
+        <h3 class="track-title">
+          <span class="lang-en">Track 1 · Classical Mechanics: Non-Convex Topology, Phase Space &amp; Emergent F = ma</span>
+          <span class="lang-zh">Track 1 · 经典力学：非凸拓扑、原始像素相空间与牛顿定律 F = ma 涌现</span>
+        </h3>
+        <span class="track-badge">Raw 224&times;224 RGB Video &middot; Zero Labels</span>
+      </div>
+      <p class="track-summary">
+        <span class="lang-en">
+          On raw-pixel <strong>TwoRoom</strong> (3 seeds), Zero-SIGReg WAE eliminates collapse with <strong>0.07% cross-wall folding</strong> and <strong>89.3% one-shot control</strong> (vs. 10.1% folding &amp; 27.3% control under SIGReg). On raw-pixel <strong>Pendulum &amp; Duffing</strong> oscillators, WAE compresses <strong>&gt;90% variance into 2D phase portraits</strong> (SINDy R&sup2; = 0.792 / 0.883 vs. 0.10–0.34 for SIGReg). On <strong>Hidden-Mass F = ma</strong>, Partial Intervention-First discovers &part;&acirc;/&part;F = 1/m across unseen masses (ID R&sup2; = +0.915) with <strong>6.8&times; directional selectivity</strong> under direct internal latent intervention.
+        </span>
+        <span class="lang-zh">
+          在原始像素 <strong>TwoRoom</strong>（3 种子）上，零 SIGReg 的 WAE 以 <strong>0.07% 穿墙率</strong> 与 <strong>89.3% 一步控制成功率</strong> 碾压 SIGReg（10.1% 穿墙、27.3% 控制）；在 <strong>单摆与 Duffing 振子</strong> 视频上自发恢复二维光滑相图（前 2 主成分占 <strong>&gt;90%</strong> 方差，SINDy R&sup2; 达 0.792 / 0.883）；在 <strong>隐藏质量 F = ma</strong> 基准上零标签涌现牛顿第二定律（ID R&sup2; = +0.915），直接干预潜空间 1/m 方向呈现 <strong>6.8 倍因果选择性</strong>。
+        </span>
+      </p>
+
+      <figure class="fig-frame">
+        <img src="assets/fig_t1_phase_space.png" alt="Raw-Pixel Phase Portraits and Variance Spectra on Pendulum and Duffing" loading="lazy">
+        <figcaption>
+          <strong>Raw-Pixel Phase Portraits (Damped Pendulum &amp; Duffing Spring-Mass):</strong> SIGReg shatters 2D phase geometry into 32–46 noisy dimensions (top-2 PCs &lt;13%), whereas Zero-SIGReg WAE recovers crisp 2D phase portraits (top-2 PCs &gt;90%, EffRank 2.8–3.2).
+        </figcaption>
+      </figure>
+
+      <div class="fig-grid-2">
+        <figure class="fig-frame">
+          <img src="assets/fig_t1_tworoom_manifold.png" alt="TwoRoom Non-Convex Manifold WAE vs SIGReg" loading="lazy">
+          <figcaption>
+            <strong>Non-Convex Topology (TwoRoom):</strong> Full-trajectory SIGReg inflates a 41.6D cloud that folds across the wall (8.6% error), while Zero-SIGReg WAE carves out the exact crescent two-room manifold (0.0% folding, R&sup2; = 0.994).
+          </figcaption>
+        </figure>
+        <figure class="fig-frame">
+          <img src="assets/fig_t1_fma.png" alt="Counterfactual F=ma Response across ID, Interpolated, and Extrapolated Masses" loading="lazy">
+          <figcaption>
+            <strong>Emergent Hidden-Mass F = ma:</strong> Holding raw-pixel trajectory history fixed and sweeping counterfactual forces F &isin; [&minus;6, 6] (including 1.5&times; OOD force), Zero-SIGReg WAE recovers linear inverse-mass acceleration responses &acirc;<sub>cf</sub>(F) = F / m across training, unseen interpolated, and extrapolated masses (dashed = exact Newton law).
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- TRACK 2 -->
+    <div class="track-block" id="track2">
+      <div class="track-header">
+        <h3 class="track-title">
+          <span class="lang-en">Track 2 · Virtual Cell: Combinatorial CRISPRa Perturbation Biology (Norman 2019)</span>
+          <span class="lang-zh">Track 2 · 虚拟细胞：组合基因扰动生物学（Norman 2019 Perturb-seq）</span>
+        </h3>
+        <span class="track-badge">110,180 Human K562 Cells &middot; 76s Training</span>
+      </div>
+      <p class="track-summary">
+        <span class="lang-en">
+          Anchored to frozen <strong>ESM2</strong> protein embeddings, WAE trains in <strong>76 seconds</strong> on 1 GPU (<strong>37&times; faster than official GEARS</strong>, 4.2&times; faster than 69.7M Arc STATE), outperforms GEARS (+0.141 DE20 &Delta;r), CPA, and Arc STATE, achieves the lowest overall error via In-Context WAE (<strong>0.0957 MSE</strong>; cutting GEARS error in half on hardest unseen-both-gene <code>combo_seen0</code>), and uniquely solves one-pass <strong>Inverse Genetic Target Discovery (54.6% Recall@10 over 233 candidates)</strong>.
+        </span>
+        <span class="lang-zh">
+          以冻结的 <strong>ESM2</strong> 蛋白嵌入作为外部基因锚点，WAE 单卡仅需 <strong>76 秒</strong>完成训练（比官方 <strong>GEARS 快 37 倍</strong>、比 69.7M Arc STATE 快 4.2 倍），全面超越 GEARS（+0.141 DE20 &Delta;r）、CPA 与 Arc STATE；In-Context WAE 取得全场最低 MSE（<strong>0.0957</strong>）并在最难双未见基因组合 <code>combo_seen0</code> 上将 GEARS 误差砍半；同时独有单次前向<strong>逆向基因靶点发现</strong>能力（233 候选库中 Recall@10 达 <strong>54.6%</strong>）。
+        </span>
+      </p>
+      <figure class="fig-frame">
+        <img src="assets/fig_t2_virtual_cell.png" alt="Track 2 Virtual Cell Perturb-seq PCA, Top-20 DE Gene Profile, and Combinatorial Heatmap" loading="lazy">
+        <figcaption>
+          <strong>Domain-Native Perturb-seq Visualization (GEARS-style):</strong> (a) Transcriptional PCA of all 97 held-out unseen perturbations radiating from Control across erythroid and myeloid branches; (b) Top-20 DE gene profile on hardest both-genes-unseen combination <code>ETS2+PRTG</code> (<code>combo_seen0</code>): <strong>100% (20/20) direction accuracy</strong>, &Delta;r = 0.923; (c) 16-combo gene-program heatmap (True Perturb-seq vs. WAE Prediction, r = 0.846).
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- TRACK 3 -->
+    <div class="track-block" id="track3">
+      <div class="track-header">
+        <h3 class="track-title">
+          <span class="lang-en">Track 3 · Systems Neuroscience: Dual-Modality Neural Manifolds &amp; Generative Dynamics</span>
+          <span class="lang-zh">Track 3 · 系统神经科学：双模态神经流形与双向神经动力学</span>
+        </h3>
+        <span class="track-badge">Ephys &amp; 2-Photon Calcium &middot; ~15s / Animal</span>
+      </div>
+      <p class="track-summary">
+        <span class="lang-en">
+          On linear-track navigation (<strong>Rat CA1</strong>), the <strong>ideal neural manifold</strong> is a smooth, continuous <strong>two-branch trajectory</strong> where position progresses monotonically along the 0–1.6&thinsp;m track while rightward and leftward runs stay cleanly separated without geometric distortion. Across <strong>Rat CA1</strong> (4 rats, 0.761 vs. 0.718; <strong>0.93</strong> vs. 0.83 on <code>achilles</code>), <strong>Macaque Area 2</strong> reaching (+0.300 Pos R&sup2;), and NIH DANDI <strong>Allen V1 two-photon calcium imaging</strong>, Zero-SIGReg WAE recovers this ideal manifold and surpasses official <strong>CEBRA-Behavior</strong> on neural decoding across all three datasets while uniquely enabling <strong>forward neural forecasting (R&sup2; = 0.729)</strong>, <strong>past retrodiction (0.738)</strong>, and <strong>motion-artifact gap infilling (0.815)</strong>.
+        </span>
+        <span class="lang-zh">
+          在<strong>大鼠海马 CA1</strong> 线性跑道任务中，<strong>理想的神经流形</strong>是一条光滑连续的<strong>双向分离双支轨迹</strong>：0–1.6&thinsp;m 位置沿跑道单调展开，左/右两个跑动方向清晰分离且无几何畸变。横跨<strong>大鼠 CA1（4 只，0.761 vs. 0.718；<code>achilles</code> 达 0.93 vs. 0.83）</strong>、<strong>猕猴 Area 2 伸手（位置 R&sup2; +0.300）</strong>与 NIH DANDI <strong>Allen V1 双光子钙成像</strong>三套真实神经数据集，零 SIGReg 的 WAE 还原出这一理想流形，在个体解码上全面击败官方 <strong>CEBRA-Behavior</strong>，并独有<strong>前向神经轨迹预测（R&sup2; = 0.729）、过去回溯（0.738）与伪影填补（0.815）</strong>能力。
+        </span>
+      </p>
+      <figure class="fig-frame">
+        <img src="assets/fig_t3_neuroscience.png" alt="Track 3 3D Hippocampal Neural Manifolds and Macaque Area 2 Bidirectional Dynamics" loading="lazy">
+        <figcaption>
+          <strong>3D Hippocampal Manifolds &amp; Bidirectional Population Dynamics:</strong> Top (Rat CA1 <code>achilles</code>, held-out 0–1.6m track): Zero-SIGReg WAE (<strong>R&sup2; = 0.93</strong>) recovers the ideal smooth, direction-separated two-branch manifold cleanly separating rightward (warm) and leftward (cool) runs, outperforming Raw PCA (0.59) and official CEBRA-Behavior (0.83). Bottom (Macaque Area 2): WAE tightly tracks held-out neural waves across Forward Forecast (PC1 r = 0.929), Past Retrodiction (r = 0.939), and Gap Infilling (r = 0.975).
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- TRACK 4 -->
+    <div class="track-block" id="track4">
+      <div class="track-header">
+        <h3 class="track-title">
+          <span class="lang-en">Track 4 · Global Atmospheric Dynamics (ERA5 5.625&deg;): Solar Anchoring &amp; Stable Hindcasting</span>
+          <span class="lang-zh">Track 4 · 全球气象动力学（ERA5 5.625&deg;）：天文太阳锚定与稳定反向回溯</span>
+        </h3>
+        <span class="track-badge">2006–2018 Global Grid &middot; 3.3 min Training</span>
+      </div>
+      <p class="track-summary">
+        <span class="lang-en">
+          Anchored to analytical Top-of-Atmosphere (TOA) solar insolation, Spatial WAE beats both official <strong>ClimaX</strong> and <strong>ClimODE</strong> on global 2m surface temperature (<strong>t2m</strong>) at every lead time (15–22% lower RMSE), breaks the dissipative ODE backward-integration barrier with stable <strong>&minus;24h hindcasting (403.5 vs. 6.04&times;10<sup>5</sup> numerical explosion in reversed ClimODE)</strong>, and exhibits emergent land–ocean thermal inertia under counterfactual 12h solar swaps.
+        </span>
+        <span class="lang-zh">
+          以精确天文大气层顶太阳辐射（TOA）作为外部强迫锚点，Spatial WAE 在全球 2 米地表温度（<strong>t2m</strong>）所有预报时效上均击败官方 <strong>ClimaX</strong> 与 <strong>ClimODE</strong>（RMSE 降低 15–22%），打破耗散 Neural ODE 反向积分发散魔咒实现稳定 <strong>&minus;24h 过去回溯（403.5 vs 反向 ClimODE 数值爆炸 6.04&times;10<sup>5</sup>）</strong>，并在 12h 昼夜太阳翻转反事实测试中自发展现出清晰的海陆热惯性差异。
+        </span>
+      </p>
+      <figure class="fig-frame">
+        <img src="assets/fig_t4_weather.png" alt="Track 4 ERA5 Global Weather Maps, Past Hindcast, and Counterfactual Solar Shift" loading="lazy">
+        <figcaption>
+          <strong>Global Weather Maps with ERA5 Coastlines:</strong> (a–c) +24h forward global 2m surface temperature forecast &amp; minimal spatial residual; (d–e) Stable &minus;24h past <code>z500</code> hindcast recovering global Rossby-wave contours; (f) <strong>Counterfactual 12h Day&harr;Night Solar Shift</strong> holding initial atmosphere u<sub>0</sub> fixed — sunlit continents warm sharply (+5K) and darkened continents cool (&minus;5K), while oceans resist rapid temperature change.
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- TRACK 5 -->
+    <div class="track-block" id="track5">
+      <div class="track-header">
+        <h3 class="track-title">
+          <span class="lang-en">Track 5 · Turbulent Fluids (2D Navier–Stokes): Bidirectional PDEs, Inverse Forcing &amp; Arrow of Time</span>
+          <span class="lang-zh">Track 5 · 二维湍流（Navier–Stokes）：双向 PDE、单次逆向外力与热力学时间之箭</span>
+        </h3>
+        <span class="track-badge">64&times;64 Torus &middot; Hidden Viscosity &nu;</span>
+      </div>
+      <p class="track-summary">
+        <span class="lang-en">
+          One single bidirectional WAE ties <strong>two separate official FNO models</strong> (Forward 0.1979 vs. 0.1968; Backward 0.2252 vs. 0.2236), cuts U-Net error by <strong>33%</strong>, recovers unknown 2D Kolmogorov forcing fields in one pass at <strong>R&sup2; = 0.994</strong> (0.082 closed-loop RK4 spectral solver replay), and directly charts the empirical <strong>Thermodynamic Arrow of Time</strong> (+40% irreversibility gap as hidden viscosity &nu; grows).
+        </span>
+        <span class="lang-zh">
+          单个双向 WAE 同时打平<strong>两个独立官方 FNO 模型</strong>（未来 0.1979 vs 0.1968；过去 0.2252 vs 0.2236），相比 U-Net 降误差 <strong>33%</strong>；单次前向重构未知 2D Kolmogorov 外力场达 <strong>R&sup2; = 0.994</strong>（送回精确 RK4 谱求解器闭环回放 Rel-L<sub>2</sub> 仅 0.082），并直接绘出随隐藏粘性 &nu; 展开的 <strong>+40% 热力学时间之箭</strong>。
+        </span>
+      </p>
+      <figure class="fig-frame">
+        <img src="assets/fig_t5_fluid.png" alt="Track 5 2D Navier-Stokes Bidirectional Vorticity, Inverse Forcing, RK4 Replay, and Arrow of Time" loading="lazy">
+        <figcaption>
+          <strong>FNO-Style 2D Vorticity Contours &amp; Inverse Control:</strong> (a–d) Bidirectional Past Retrodiction &omega;&#770;(t<sub>0</sub>) and Future Rollout &omega;&#770;(t<sub>9</sub>) on held-out turbulence; (e–f) True vs. one-pass WAE inferred 2D Kolmogorov forcing field (R&sup2; = 0.995); (g) Exact RK4 spectral solver replay driven by WAE's inferred forcing (Rel-L<sub>2</sub> = 0.039); (h) Monotonic +40% Thermodynamic Arrow of Time across hidden viscosity &nu;.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 5-IN-1 OMNI-WAE ==================== -->
+<section class="content-sec" id="omni">
+  <div class="container">
+    <span class="sec-tag">Unified Multi-Science Scaling</span>
+    <h2 class="sec-title">
+      <span class="lang-en">One Unified 5-in-1 Foundation Core (Omni-WAE)</span>
+      <span class="lang-zh">迈向统一底座：单个 5 合 1 跨科学核心（Omni-WAE）</span>
+    </h2>
+    <p class="sec-desc">
+      <span class="lang-en">
+        Translating all five scientific domains into one alternating (z<sub>t</sub>, a<sub>t</sub>) token grammar, a single <strong>23.4M-parameter Omni-WAE</strong> (15.8M domain-agnostic core, <strong>3.7&times; smaller</strong> than five separate models, <strong>zero domain-ID embeddings</strong>, zero SIGReg) masters all five fields simultaneously—delivering positive cross-domain transfer on Virtual Cells and <strong>+58–60%</strong> on noisy neural dynamics, <strong>4.6–5.0&times; above-chance shared subspace overlap</strong>, and up to <strong>9.6&times; 100%-frozen-core leave-one-domain-out (LODO) transfer</strong> on unseen inverse causal operators.
+      </span>
+      <span class="lang-zh">
+        将五大科学领域翻译为同一套交替 (z<sub>t</sub>, a<sub>t</sub>) Token 语法后，单个 <strong>23.4M 参数的 Omni-WAE</strong>（15.8M 领域无关共享核心，比五个独立模型小 <strong>3.7 倍</strong>、<strong>零 domain-ID 嵌入</strong>、零 SIGReg）同时掌握五个科学领域——在虚拟细胞与含噪神经动力学上带来 <strong>+58–60% 正迁移</strong>，内部共享子空间重叠达随机基线的 <strong>4.6–5.0 倍</strong>，且在 <strong>100% 冻结核心的留一领域（LODO）迁移</strong>中对未见逆算子实现高达 <strong>9.6 倍</strong>提升。
+      </span>
+    </p>
+    <figure class="fig-frame">
+      <img src="assets/fig_omni_wae.png" alt="Unified 5-in-1 Omni-WAE, LODO Frozen-Core Transfer, and Shared Subspace Geometry" loading="lazy">
+      <figcaption>
+        <strong>Unified 5-in-1 Omni-WAE:</strong> (a) One 23.4M core vs. five separate models (86.5M); (b) 100% frozen-core LODO cross-science transfer (Fluid InvForcing 9.6&times;, Cell Inv R@10 3.2&times;, Neuro dynamics +74–93% over scratch); (c) Honest frozen-core boundary on exact differential laws; (d) Shared Layer-8 cross-domain Top-16 principal subspace overlap (0.29 vs. 0.0625 random).
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ==================== SUMMARY TABLE ==================== -->
+<section class="content-sec alt" id="summary">
+  <div class="container">
+    <span class="sec-tag">Benchmark Matrix</span>
+    <h2 class="sec-title">
+      <span class="lang-en">Cross-Domain Summary</span>
+      <span class="lang-zh">五大科学领域总览表</span>
+    </h2>
+    <div class="table-wrap">
+      <table class="bench">
+        <thead>
+          <tr>
+            <th>Scientific Domain</th>
+            <th>Observation u<sub>t</sub></th>
+            <th>External Anchor a<sub>t</sub></th>
+            <th>1-GPU Time</th>
+            <th>Official Baselines &amp; Headline WAE Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Mechanics</strong></td>
+            <td>224&sup2; RGB video (TwoRoom, Pendulum/Duffing, F=ma)</td>
+            <td>Applied force / control action</td>
+            <td>4.4 min</td>
+            <td>vs. LeWM / SIGReg / Shuffled: <span class="hl-teal">0.07% wall fold</span> (3 seeds), <span class="hl-teal">&gt;90% top-2 phase var</span> (SINDy 0.79/0.88), F=ma ID R&sup2; = <span class="hl-teal">+0.915</span> &amp; <span class="hl-teal">6.8&times;</span> causal intervention.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Virtual Cell</strong></td>
+            <td>Norman 2019 (110k cells &times; 5,044 genes)</td>
+            <td>Frozen ESM2 protein embeddings</td>
+            <td><span class="hl-teal">76 s</span> (37&times; faster)</td>
+            <td>vs. official GEARS (47 min), Arc STATE, CPA: &Delta;r = <span class="hl-teal">0.677</span>, #1 MSE <span class="hl-teal">0.0957</span> (In-Context), unique <span class="hl-teal">54.6% Inverse R@10</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Brain</strong></td>
+            <td>Rat CA1 &amp; Area 2 spikes; Allen V1 2P &Delta;F/F</td>
+            <td>Kinematics, bumps, visual gratings</td>
+            <td><span class="hl-teal">~15 s</span> / animal</td>
+            <td>vs. official CEBRA-Behavior, PCA: beats CEBRA on <span class="hl-teal">all 3 datasets</span> (+0.300 Area 2 Pos R&sup2;) + unique rollout (0.729) &amp; infilling (0.815).</td>
+          </tr>
+          <tr>
+            <td><strong>4. Weather</strong></td>
+            <td>ERA5 5.625&deg; (32&times;64, 5 vars, 2006–18)</td>
+            <td>Analytical TOA solar + orography</td>
+            <td>3.3 min</td>
+            <td>vs. official ClimaX, ClimODE: <span class="hl-teal">#1 global t2m</span> all leads (&minus;15–22% RMSE); stable <span class="hl-teal">&minus;24h hindcast 403.5</span> vs. ClimODE 6&times;10<sup>5</sup> explosion.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Fluids</strong></td>
+            <td>2D Navier–Stokes vorticity (64&sup2; torus)</td>
+            <td>Kolmogorov 2D body forcing</td>
+            <td>4.5 min</td>
+            <td>vs. official FNO (Fwd+Bwd), U-Net: <span class="hl-teal">1 model ties 2 FNOs</span> (0.198 / 0.225), &minus;33% vs. U-Net, <span class="hl-teal">Inv R&sup2; = 0.994</span>, Arrow of Time (+40%).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CITATION ==================== -->
+<section class="content-sec" id="citation">
+  <div class="container">
+    <span class="sec-tag">Citation</span>
+    <h2 class="sec-title">BibTeX</h2>
+    <div class="bib-wrap">
+      <button class="copy-btn" id="copyBib" type="button">Copy BibTeX</button>
+<pre id="bibText">@misc{2612.world-anchored-physical-representation-learning,
+      title={World-Anchored Encoders: Action-Anchored Physical Representation Learning from Raw Pixels},
+      author={Zihan Jin},
+      year={2026},
+      publisher={alphaXiv},
+      url={https://www.alphaxiv.org/abs/2612.world-anchored-physical-representation-learning},
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      World-Anchored Encoders (WAE) &middot;
+      <a href="https://zihan-zoe.github.io/" target="_blank" rel="noopener">Zihan Jin</a> &middot;
+      University of Southern California &middot; 2026
+    </p>
+  </div>
+</footer>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <img id="lightboxImg" src="" alt="Enlarged figure">
+</div>
+
+<script>
+  (function () {
+    // Language toggle
+    var btn = document.getElementById('langToggle');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+        var nxt = cur === 'zh' ? 'en' : 'zh';
+        document.documentElement.setAttribute('data-lang', nxt);
+        document.documentElement.setAttribute('lang', nxt === 'zh' ? 'zh-CN' : 'en');
+        try { localStorage.setItem('wae-site-lang', nxt); } catch (e) {}
+      });
+    }
+
+    // Copy BibTeX
+    var copyBtn = document.getElementById('copyBib');
+    var bibEl = document.getElementById('bibText');
+    if (copyBtn && bibEl) {
+      copyBtn.addEventListener('click', function () {
+        var txt = bibEl.textContent || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function () { copyBtn.textContent = 'Copy BibTeX'; }, 1600);
+          });
+        }
+      });
+    }
+
+    // Click-to-zoom lightbox
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('figure.fig-frame img').forEach(function (img) {
+      img.addEventListener('click', function () {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+      });
+    });
+    lb.addEventListener('click', function () {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && lb.classList.contains('open')) {
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+      }
+    });
+  })();
+</script>
+</body>
+</html>
