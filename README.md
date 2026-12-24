@@ -6,6 +6,7 @@
 [![arXiv](https://img.shields.io/badge/Paper-arXiv%20Coming%20Soon-64748B?style=for-the-badge)](#status)
 [![Code](https://img.shields.io/badge/Code%20%26%20Checkpoints-Coming%20Soon-D97706?style=for-the-badge)](#status)
 
+**Zihan Jin** · [GitHub (@Zihan-Zoe)](https://github.com/Zihan-Zoe)  
 *University of Southern California*
 
 ---
