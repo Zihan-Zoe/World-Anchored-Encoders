@@ -653,8 +653,8 @@
       <div class="kpi-card">
         <div class="kpi-val">5-in-1 Core</div>
         <div class="kpi-lbl">
-          <span class="lang-en">One 15.8M domain-agnostic Omni-WAE (3.7&times; smaller, up to 9.6&times; LODO)</span>
-          <span class="lang-zh">单个 15.8M 通用主干吸收 5 领域（参数压缩 3.7 倍，跨学科迁移 9.6 倍）</span>
+          <span class="lang-en">One 15.8M domain-agnostic Omni-WAE (3.7&times; smaller, up to 9.6&times; LODO vs. a frozen random core)</span>
+          <span class="lang-zh">单个 15.8M 通用主干吸收 5 领域（参数压缩 3.7 倍，冻结迁移最高达随机核心的 9.6 倍）</span>
         </div>
       </div>
     </div>
@@ -939,16 +939,16 @@
     </h2>
     <p class="sec-desc">
       <span class="lang-en">
-        Translating all five scientific domains into one alternating (z<sub>t</sub>, a<sub>t</sub>) token grammar, a single <strong>23.4M-parameter Omni-WAE</strong> (15.8M domain-agnostic core, <strong>3.7&times; smaller</strong> than five separate models, <strong>zero domain-ID embeddings</strong>, zero SIGReg) masters all five fields simultaneously—delivering positive cross-domain transfer on Virtual Cells and <strong>+58–60%</strong> on noisy neural dynamics, <strong>4.6–5.0&times; above-chance shared subspace overlap</strong>, and up to <strong>9.6&times; 100%-frozen-core leave-one-domain-out (LODO) transfer</strong> on unseen inverse causal operators.
+        Translating all five scientific domains into one alternating (z<sub>t</sub>, a<sub>t</sub>) token grammar, a single <strong>23.4M-parameter Omni-WAE</strong> (15.8M domain-agnostic core, <strong>3.7&times; smaller</strong> than five separate models, <strong>zero domain-ID embeddings</strong>, zero SIGReg) masters all five fields simultaneously—delivering positive cross-domain transfer on Virtual Cells and <strong>+58–60%</strong> on noisy neural dynamics, <strong>4.6–5.0&times; above-chance shared subspace overlap</strong>, and, in <strong>100%-frozen-core leave-one-domain-out (LODO) transfer</strong>, up to <strong>9.6&times;</strong> the score of an equally frozen random core on unseen inverse causal operators.
       </span>
       <span class="lang-zh">
-        将五大科学领域翻译为同一套交替 (z<sub>t</sub>, a<sub>t</sub>) Token 语法后，单个 <strong>23.4M 参数的 Omni-WAE</strong>（15.8M 领域无关共享核心，比五个独立模型小 <strong>3.7 倍</strong>、<strong>零 domain-ID 嵌入</strong>、零 SIGReg）同时掌握五个科学领域——在虚拟细胞与含噪神经动力学上带来 <strong>+58–60% 正迁移</strong>，内部共享子空间重叠达随机基线的 <strong>4.6–5.0 倍</strong>，且在 <strong>100% 冻结核心的留一领域（LODO）迁移</strong>中对未见逆算子实现高达 <strong>9.6 倍</strong>提升。
+        将五大科学领域翻译为同一套交替 (z<sub>t</sub>, a<sub>t</sub>) Token 语法后，单个 <strong>23.4M 参数的 Omni-WAE</strong>（15.8M 领域无关共享核心，比五个独立模型小 <strong>3.7 倍</strong>、<strong>零 domain-ID 嵌入</strong>、零 SIGReg）同时掌握五个科学领域——在虚拟细胞与含噪神经动力学上带来 <strong>+58–60% 正迁移</strong>，内部共享子空间重叠达随机基线的 <strong>4.6–5.0 倍</strong>，且在 <strong>100% 冻结核心的留一领域（LODO）迁移</strong>中，对未见逆算子的得分最高可达同样冻结的随机核心的 <strong>9.6 倍</strong>。
       </span>
     </p>
     <figure class="fig-frame">
       <img src="assets/fig_omni_wae.png" alt="Unified 5-in-1 Omni-WAE, LODO Frozen-Core Transfer, and Shared Subspace Geometry" loading="lazy">
       <figcaption>
-        <strong>Unified 5-in-1 Omni-WAE:</strong> (a) One 23.4M core vs. five separate models (86.5M); (b) 100% frozen-core LODO cross-science transfer (Fluid InvForcing 9.6&times;, Cell Inv R@10 3.2&times;, Neuro dynamics +74–93% over scratch); (c) Honest frozen-core boundary on exact differential laws; (d) Shared Layer-8 cross-domain Top-16 principal subspace overlap (0.29 vs. 0.0625 random).
+        <strong>Unified 5-in-1 Omni-WAE:</strong> (a) One 23.4M core vs. five separate models (86.5M); (b) 100% frozen-core LODO cross-science transfer (vs. an equally frozen random core: Fluid InvForcing 9.6&times;, Cell Inv R@10 3.2&times;; Neuro dynamics +74–93% over scratch); (c) Honest frozen-core boundary on exact differential laws; (d) Shared Layer-8 cross-domain Top-16 principal subspace overlap (0.29 vs. 0.0625 random).
       </figcaption>
     </figure>
   </div>

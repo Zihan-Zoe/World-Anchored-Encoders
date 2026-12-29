@@ -29,7 +29,7 @@
   3. **Systems Neuroscience:** Beats official `CEBRA-Behavior` on Rat CA1, Macaque Area 2 ($+0.300$ Pos $R^2$), and Allen V1 2-Photon Calcium while adding bidirectional neural forecasting and artifact infilling.
   4. **Global Weather (`ERA5` 5.625°):** #1 global 2m surface temperature (`t2m`) vs. official `ClimaX` & `ClimODE`, stable $-24\text{h}$ hindcasting (vs. $6\times 10^5$ reversed-`ClimODE` explosion), and emergent land–ocean thermal inertia.
   5. **Turbulent Fluids (`2D Navier–Stokes`):** One bidirectional model ties two separate official `FNO`s, recovers unknown 2D forcing at $R^2=0.994$ (`0.082` RK4 solver replay), and charts the empirical Thermodynamic Arrow of Time.
-- **Unified 5-in-1 `Omni-WAE`:** Single `15.8M` domain-agnostic core (`3.7×` smaller than 5 separate models, zero `domain_id` embeddings) with positive cross-domain transfer and up to `9.6×` frozen-core LODO transfer.
+- **Unified 5-in-1 `Omni-WAE`:** Single `15.8M` domain-agnostic core (`3.7×` smaller than 5 separate models, zero `domain_id` embeddings) with positive cross-domain transfer and frozen-core LODO transfer reaching up to `9.6×` the score of an equally frozen random core.
 
 ## Status
 
